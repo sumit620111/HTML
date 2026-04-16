@@ -1,0 +1,86 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family: 'Segoe UI', sans-serif;
+}
+body{
+background:linear-gradient(to right,#e3f2fd,#ffffff);
+}
+/* Header */
+header{
+display:flex;
+align-items:center;
+justify-content:center;
+gap:20px;
+padding:20px;
+background:linear-gradient(to right,#b30000,#ff4d4d);
+color:white;
+}
+header img{
+height:60px;
+}
+/* Common Section */
+section{
+min-height:400px;
+display:flex;
+justify-content:center;
+align-items:center;
+background-size:cover;
+background-position:center;
+padding:60px 20px;
+}
+/* Banner */
+.banner{
+background-image:url('marwadi.jpg');
+}
+.glass{
+background:rgba(255,255,255,0.2);
+backdrop-filter:blur(10px);
+padding:40px;
+border-radius:15px;
+color:white;
+text-align:center;
+}
+/* Card Style */
+.card{
+background:rgba(255,255,255,0.9);
+padding:40px;
+border-radius:20px;
+width:70%;
+box-shadow:0 10px 30px rgba(0,0,0,0.2);
+text-align:center;
+}
+.card h2{
+margin-bottom:20px;
+color:#b30000;
+}
+.card ul{
+list-style:square;
+margin-top:15px;
+text-align:left;
+}
+/* Backgrounds */
+.vision{
+background-image:url('https://images.unsplash.com/photo-1509062522246-3755977927d7');
+}
+.pso{
+background-image:url('https://images.unsplash.com/photo-1519389950473-47ba0277781c');
+}
+.courses{
+background-image:url('https://images.unsplash.com/photo-1522202176988-66273c2fd55f');
+}
+.recruiters{
+background-image:url('https://images.unsplash.com/photo-1551836022-d5d88e9218df');
+}
+.logos img{
+height:70px;
+margin:15px;
+}
+/* Footer */
+footer{
+background:#111;
+color:white;
+text-align:center;
+padding:20px;
+}

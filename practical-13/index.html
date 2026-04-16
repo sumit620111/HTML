@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Student Registration Form</title>
+
+<style>
+    body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #020618, #764ba2);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+    }
+
+    .container {
+        width: 420px;
+        border-radius: 12px;
+        overflow: hidden;
+        box-shadow: 0px 8px 20px rgba(0,0,0,0.3);
+        
+        /* Background image INSIDE form */
+        background: url('https://images.unsplash.com/photo-1523240795612-9a054b0db644') no-repeat center/cover;
+        position: relative;
+    }
+
+    /* Dark overlay for readability */
+    .overlay {
+        background: rgba(0, 0, 0, 0.6);
+        padding: 25px;
+        color: white;
+    }
+
+    h2 {
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .form-group {
+        margin-bottom: 12px;
+    }
+
+    label {
+        font-weight: bold;
+    }
+
+    input, select, textarea {
+        width: 100%;
+        padding: 8px;
+        margin-top: 4px;
+        border-radius: 5px;
+        border: none;
+        outline: none;
+    }
+
+    textarea {
+        resize: none;
+    }
+
+    .error {
+        color: white;
+        background: #e74c3c;
+        padding: 4px 8px;
+        font-size: 12px;
+        border-radius: 4px;
+        margin-top: 4px;
+        display: none;
+    }
+
+    .btn {
+        width: 100%;
+        padding: 10px;
+        background: #00c6ff;
+        border: none;
+        color: white;
+        font-size: 16px;
+        border-radius: 5px;
+        cursor: pointer;
+        margin-top: 10px;
+    }
+
+    .btn:hover {
+        background: #0072ff;
+    }
+
+    .gender-group {
+        display: flex;
+        gap: 15px;
+        margin-top: 5px;
+    }
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<div class="overlay">
+
+    <h2>Student Registration</h2>
+
+    <form id="studentForm">
+
+        <div class="form-group">
+            <label>Enrollment No</label>
+            <input type="text" id="enroll">
+            <div class="error" id="enrollError">Enter valid enrollment number</div>
+        </div>
+
+        <div class="form-group">
+            <label>Name</label>
+            <input type="text" id="name">
+            <div class="error" id="nameError">Name is required</div>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" id="email">
+            <div class="error" id="emailError">Enter valid email</div>
+        </div>
+
+        <div class="form-group">
+            <label>Password</label>
+            <input type="password" id="password">
+            <div class="error" id="passError">Minimum 6 characters required</div>
+        </div>
+
+        <div class="form-group">
+            <label>Confirm Password</label>
+            <input type="password" id="confirmPassword">
+            <div class="error" id="confirmError">Passwords do not match</div>
+        </div>
+
+        <div class="form-group">
+            <label>Phone Number</label>
+            <input type="text" id="phone">
+            <div class="error" id="phoneError">Enter 10 digit phone number</div>
+        </div>
+
+        <div class="form-group">
+            <label>Address</label>
+            <textarea id="address"></textarea>
+            <div class="error" id="addressError">Address required</div>
+        </div>
+
+        <div class="form-group">
+            <label>Gender</label>
+            <div class="gender-group">
+                <label><input type="radio" name="gender" value="Male"> Male</label>
+                <label><input type="radio" name="gender" value="Female"> Female</label>
+            </div>
+            <div class="error" id="genderError">Select gender</div>
+        </div>
+
+        <div class="form-group">
+            <label>Branch</label>
+            <select id="branch">
+                <option value="">Select Branch</option>
+                <option>Computer Engineering</option>
+                <option>Mechanical Engineering</option>
+                <option>Civil Engineering</option>
+                <option>Electrical Engineering</option>
+            </select>
+            <div class="error" id="branchError">Select branch</div>
+        </div>
+
+        <button type="submit" class="btn">Register</button>
+    </form>
+
+</div>
+</div>
+
+<script>
+document.getElementById("studentForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    let valid = true;
+
+    function showError(id){ document.getElementById(id).style.display = "block"; }
+    function hideError(id){ document.getElementById(id).style.display = "none"; }
+
+    let enroll = document.getElementById("enroll").value;
+    if(enroll === ""){ showError("enrollError"); valid=false; } else hideError("enrollError");
+
+    let name = document.getElementById("name").value;
+    if(name === ""){ showError("nameError"); valid=false; } else hideError("nameError");
+
+    let email = document.getElementById("email").value;
+    let emailPattern = /^[^ ]+@[^ ]+\.[a-z]{2,3}$/;
+    if(!email.match(emailPattern)){ showError("emailError"); valid=false; } else hideError("emailError");
+
+    let password = document.getElementById("password").value;
+    if(password.length < 6){ showError("passError"); valid=false; } else hideError("passError");
+
+    let confirm = document.getElementById("confirmPassword").value;
+    if(confirm !== password || confirm === ""){ showError("confirmError"); valid=false; } else hideError("confirmError");
+
+    let phone = document.getElementById("phone").value;
+    let phonePattern = /^[0-9]{10}$/;
+    if(!phone.match(phonePattern)){ showError("phoneError"); valid=false; } else hideError("phoneError");
+
+    let address = document.getElementById("address").value;
+    if(address === ""){ showError("addressError"); valid=false; } else hideError("addressError");
+
+    let gender = document.querySelector('input[name="gender"]:checked');
+    if(!gender){ showError("genderError"); valid=false; } else hideError("genderError");
+
+    let branch = document.getElementById("branch").value;
+    if(branch === ""){ showError("branchError"); valid=false; } else hideError("branchError");
+
+    if(valid){
+        alert("Form submitted successfully!");
+    }
+});
+</script>
+
+</body>
+</html>

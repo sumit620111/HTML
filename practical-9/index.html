@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Checkout Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+<style>
+
+/* ================= BACKGROUND ================= */
+body {
+  background: url('https://images.unsplash.com/photo-1607082349566-187342175e2f') no-repeat center center/cover;
+  min-height: 100vh;
+  position: relative;
+  font-family: Arial, sans-serif;
+}
+
+body::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.65);
+}
+
+.container {
+  position: relative;
+  z-index: 1;
+}
+
+/* ================= TOP BAR ================= */
+.top-bar {
+  background: #111;
+  color: #ccc;
+  font-size: 14px;
+}
+
+/* ================= HEADER ================= */
+.main-header {
+  background: radial-gradient(circle, rgba(255,215,0,0.15) 0%, rgba(0,0,0,1) 70%),
+              repeating-conic-gradient(from 0deg, #000 0deg 10deg, #111 10deg 20deg);
+  color: white;
+  padding: 25px 0;
+  text-align: center;
+}
+
+.logo {
+  font-size: 30px;
+  font-weight: bold;
+  letter-spacing: 3px;
+  color: #f5d28c;
+}
+
+.nav-link {
+  color: #ddd;
+  margin: 0 10px;
+  text-transform: uppercase;
+  font-size: 14px;
+}
+
+.nav-link:hover {
+  color: #f5d28c;
+}
+
+/* ================= STEPS ================= */
+.step-indicator {
+  display: flex;
+  justify-content: space-between;
+  margin: 30px 0;
+  color: white;
+}
+
+.step {
+  text-align: center;
+  flex: 1;
+}
+
+.step-circle {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #888;
+  margin: auto;
+  line-height: 30px;
+}
+
+.active-step .step-circle {
+  background: #00c853;
+}
+
+/* ================= CARD ================= */
+.card-custom {
+  background: rgba(255,255,255,0.95);
+  border-radius: 12px;
+  padding: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+}
+
+/* ================= BUTTON ================= */
+.btn-custom {
+  background: linear-gradient(45deg, #ff7e5f, #feb47b);
+  color: white;
+  border-radius: 25px;
+}
+
+.btn-custom:hover {
+  opacity: 0.9;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ================= TOP BAR ================= -->
+<div class="top-bar d-flex justify-content-between px-4 py-1">
+  <div>🚚 Free Shipping</div>
+  <div>₹0.00 | Checkout | Account | Login</div>
+</div>
+
+<!-- ================= HEADER ================= -->
+<header class="main-header">
+  <h1 class="logo">TRACKER</h1>
+  <nav class="nav justify-content-center mt-2">
+    <a class="nav-link" href="#">Watches</a>
+    <a class="nav-link" href="#">Clothes</a>
+    <a class="nav-link" href="#">Electronics</a>
+    <a class="nav-link" href="#">Groceries</a>
+    <a class="nav-link" href="#">Home Appliances</a>
+    <a class="nav-link" href="#">Limited</a>
+  </nav>
+</header>
+
+<div class="container">
+
+  <!-- ================= STEPS ================= -->
+  <div class="step-indicator">
+    <div class="step active-step">
+      <div class="step-circle">1</div>
+      <small>Cart</small>
+    </div>
+    <div class="step active-step">
+      <div class="step-circle">2</div>
+      <small>Details</small>
+    </div>
+    <div class="step">
+      <div class="step-circle">3</div>
+      <small>Finish</small>
+    </div>
+  </div>
+
+  <div class="row g-4">
+
+    <!-- ================= FORM ================= -->
+    <div class="col-lg-8">
+      <div class="card-custom">
+        <h4>Billing Information</h4>
+
+        <form class="row g-3 mt-2">
+
+          <div class="col-md-6">
+            <input type="text" class="form-control" placeholder="First Name">
+          </div>
+
+          <div class="col-md-6">
+            <input type="text" class="form-control" placeholder="Last Name">
+          </div>
+
+          <div class="col-12">
+            <input type="email" class="form-control" placeholder="Email">
+          </div>
+
+          <div class="col-12">
+            <input type="text" class="form-control" placeholder="Address">
+          </div>
+
+          <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="City">
+          </div>
+
+          <div class="col-md-4">
+            <select class="form-select">
+              <option>State</option>
+              <option>Gujarat</option>
+              <option>Maharashtra</option>
+            </select>
+          </div>
+
+          <div class="col-md-4">
+            <input type="text" class="form-control" placeholder="Zip">
+          </div>
+
+          <div class="col-12">
+            <select class="form-select">
+              <option>Payment Method</option>
+              <option>Credit Card</option>
+              <option>Debit Card</option>
+              <option>UPI</option>
+            </select>
+          </div>
+
+        </form>
+      </div>
+    </div>
+
+    <!-- ================= SUMMARY ================= -->
+    <div class="col-lg-4">
+      <div class="card-custom">
+        <h5>Order Summary</h5>
+
+        <ul class="list-group mb-3">
+          <li class="list-group-item d-flex justify-content-between">
+            Product A <span>₹500</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            Product B <span>₹300</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between">
+            Shipping <span>₹50</span>
+          </li>
+          <li class="list-group-item d-flex justify-content-between fw-bold">
+            Total <span>₹850</span>
+          </li>
+        </ul>
+
+        <button class="btn btn-custom w-100">Place Order</button>
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+</body>
+</html>

@@ -1,0 +1,146 @@
+* {
+margin: 0;
+padding: 0;
+box-sizing: border-box;
+font-family: Arial, sans-serif;
+}
+body {
+background-color: #0f172a;
+color: white;
+line-height: 1.6;
+}
+/* Header */
+header {
+background: #020617;
+padding: 20px 50px;
+display: flex;
+justify-content: space-between;
+align-items: center;
+}
+header h1 {
+color: #38bdf8;
+}
+nav a {
+color: white;
+text-decoration: none;
+margin-left: 20px;
+font-weight: bold;
+}
+nav a:hover {
+color: #38bdf8;
+}
+/* Hero */
+.hero {
+height: 90vh;
+background: url("images/soc.jpg") no-repeat center center/cover;
+display: flex;
+justify-content: center;
+align-items: center;
+text-align: center;
+}
+.hero-content {
+background: rgba(0,0,0,0.7);
+padding: 30px;
+border-radius: 10px;
+}
+.hero h2 {
+font-size: 40px;
+color: #38bdf8;
+}
+.btn {
+display: inline-block;
+margin-top: 15px;
+padding: 10px 25px;
+background: #38bdf8;
+color: black;
+text-decoration: none;
+border-radius: 5px;
+font-weight: bold;
+}
+/* About Section */
+.about {
+display: flex;
+align-items: center;
+padding: 60px 50px;
+gap: 40px;
+}
+.about-img img {
+width: 250px;
+border-radius: 10px;
+}
+.about-text h3 {
+color: #38bdf8;
+margin-bottom: 15px;
+}
+/* Sections */
+section {
+padding: 60px 50px;
+}
+.section-title {
+text-align: center;
+margin-bottom: 40px;
+color: #38bdf8;
+}
+/* Grid Layout */
+.grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 20px;
+}
+.card {
+background: #1e293b;
+padding: 15px;
+border-radius: 10px;
+text-align: center;
+transition: 0.3s;
+}
+.card img {
+width: 100%;
+border-radius: 10px;
+margin-bottom: 15px;
+}
+.card:hover {
+transform: translateY(-5px);
+background: #334155;
+}
+/* Contact */
+.contact {
+text-align: center;
+}
+/* Footer */
+footer {
+text-align: center;
+padding: 20px;
+background: #020617;
+}
+/* 🔹 Responsive Design */
+/* Tablet */
+@media (max-width: 992px) {
+.grid {
+grid-template-columns: repeat(2, 1fr);
+}
+.about {
+flex-direction: column;
+text-align: center;
+}
+}
+/* Mobile */
+@media (max-width: 600px) {
+header {
+flex-direction: column;
+text-align: center;
+}
+nav a {
+display: block;
+margin: 10px 0;
+}
+.grid {
+grid-template-columns: 1fr;
+}
+.hero h2 {
+font-size: 28px;
+}
+section {
+padding: 40px 20px;
+}
+}
